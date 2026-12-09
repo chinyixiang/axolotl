@@ -363,7 +363,8 @@ def compute_supports_fp8() -> bool:
         compute_capability = torch.cuda.get_device_capability()
         return compute_capability >= (9, 0)
     except (RuntimeError, AssertionError):
-        return False
+        # XPU reports no FP8 capability; torch._scaled_mm and torchao float8 run on it
+        return torch.xpu.is_available()
 
 
 def gpu_capabilities() -> tuple[dict, dict]:

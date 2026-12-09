@@ -124,8 +124,11 @@ def requires_cuda_ge_8_9(test_case):
 
 
 def supports_fp8(test_case):
+    from axolotl.cli.config import compute_supports_fp8
+
     return pytest.mark.skipif(
-        cuda_capability_below(9), reason="test requires h100 or newer GPU"
+        AtSetup(lambda: not compute_supports_fp8()),
+        reason="test requires an h100 or newer GPU, or an Intel GPU",
     )(test_case)
 
 
